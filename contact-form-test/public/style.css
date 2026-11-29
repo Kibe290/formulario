@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "TN", sans-serif;
+}
+
+body {
+    background-color: #1a0a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}   
+
+h2 {
+    color: #FAB940;
+    font-size: 33px;
+}
+
+p {
+    color: #FAB940;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #FAB940;
+    opacity: 1;
+}   
+input {
+    width: 530px;
+    height: 50px;
+    background-color:rgba(255,255,255,0.06);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 10px;
+   
+}   
+textarea {
+    background-color:rgba(255,255,255,0.06);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 10px;
+    width: 530px;
+    height: 200px;
+    color:#FAB940
+}   
+
+@font-face {
+    font-family: 'TN';
+    src: url('/src/times_new_normal/Times\ New\ Normal\ Regular.ttf');
+    font-weight: normal;
+    font-style: normal;
+}   
+
+.form-container {
+    width: 600px;
+    height: 670px;
+    background-color: #25104d;
+    border-radius: 12px;
+    opacity: 99%;
+}   
+
+/* Estilização para o próprio formulário de contato */
+.contact-form {
+    padding: 2rem;
+}   
+
+/* Estilização para os campos de entrada e textarea dentro do formulário */
+input, textarea {
+ color:#FAB940;
+ margin-top: 2rem; 
+ border: none;
+ border-bottom: 1px solid black;
+ padding: 10px; 
+ font-size: 18px; 
+}
+
+input:focus,
+textarea:focus {
+    background-color:rgba(250,185,64,0.15) ;
+}
+
+.submit {
+ border: 1px solid black;
+ padding: 1rem; 
+ text-align: center;
+ background-color: #FAB940;
+ color: #25104d;
+ cursor: pointer; 
+ border-radius: 8px;
+ height: 50px;
+}
+/* Estilização para o botão de envio ao passar o mouse */
+.submit:hover {
+ opacity: 0.6; 
+ /* Altera a opacidade ao passar o mouse para d
+ar um feedback visual */
+}
