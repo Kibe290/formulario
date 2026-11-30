@@ -4,15 +4,15 @@ const email = document.getElementById('email');
 const subject = document.getElementById('subject');
 const message = document.getElementById('message');
 
-contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault(); // Impede a submissão padrão do formulário
+contactForm.addEventListener('submit', async (e)=>{
+    e.preventDefault();
 
-    // Obter o token do reCAPTCHA
     const recaptchaToken = grecaptcha.getResponse();
+    
     if (!recaptchaToken) {
         alert('Por favor, complete o reCAPTCHA');
-        return;
-    }
+        return;  
+        }
 
     const formData = {
         name: name.value,
@@ -22,37 +22,35 @@ contactForm.addEventListener('submit', async (e) => {
         'g-recaptcha-response': recaptchaToken
     };
 
-    try {
-        const response = await fetch('/send-email', {
+    try{
+        const response = await fetch('/send-mail', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(formData)
         });
 
         const result = await response.json();
 
-        if (!response.ok) {
+        if(!response.ok){
             alert(`Falha ao enviar mensagem: ${result.message}`);
-            grecaptcha.reset(); // o token já foi usado, precisa renovar
             return;
         }
 
         if (result.status === 'success') {
-            alert('Email sent');
-
-            // Limpa os campos após o envio bem-sucedido
+            alert('Email enviado');
             name.value = '';
             email.value = '';
             subject.value = '';
             message.value = '';
-            grecaptcha.reset();
         } else {
             alert('Falha na operação: ' + result.message);
             grecaptcha.reset();
         }
+
     } catch (error) {
         console.error('Erro:', error);
         alert('Erro de rede ou não é possível conectar ao servidor');
-        grecaptcha.reset();
     }
 });
